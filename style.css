@@ -179,13 +179,6 @@ header h4 {
   opacity: 0.85;
 }
 
-/* ===== Footer ===== */
-footer {
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 13px;
-  padding: 20px 0;
-}
 .to-do-list input[type="text"] {
   width: 250px;
   padding: 10px;
@@ -207,4 +200,11 @@ footer {
 }
 .to-do-list button:hover {
   opacity: 0.85;
+}
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 20px 0;
 }
