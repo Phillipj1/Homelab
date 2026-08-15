@@ -18,20 +18,20 @@ The project is currently focused on building a strong foundation.
 ✅ Reusable page sections
 ✅ CSS variables (:root)
 🚧 Responsive styling
-⏳ JavaScript functionality
-⏳ Live server monitoring
-⏳ API integrations
-📋 Planned Features
-🖥️ Server Overview
+⏳ JavaScript functionality✅
+⏳ Live server monitoring✅
+⏳ API integrations✅
+📋 Planned Features✅
+🖥️ Server Overview✅
 CPU Usage
-RAM Usage
-Storage
+RAM Usage✅
+Storage✅
 Temperature
 Docker Containers
-Operating System
-🌐 Network
-Network Speed
-Network Usage
+Operating System✅
+🌐 Network✅
+Network Speed✅
+Network Usage✅
 Connected Devices
 Internet Status
 📦 Services

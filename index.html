@@ -82,7 +82,7 @@
                 <li>CPU: <span id="serverCPU">N/A</span></li>
                 <li>Temperature: N/A </li>
                 <li>Docker Containers: N/A</li>
-                <li>OS: Ubuntu Server</li>
+                <li>OS:  <a>Ubuntu Server</a> </li>
                 <li>Uptime: <span id="serverUptime">Loading...</span></li>
                 <button>View Details</button>
             </ul>
@@ -144,17 +144,24 @@
 
         <section class="monitoring-center dashboard-section">
             <h2> Monitoring Center</h2>
+            
             <a>CPU Usage</a> 
-            <h3>N/A</h3>
+             <h3 id="cpuUsage">--</h3>
+            
             <a> Ram Usage</a>
-            <h3 id="monitorRam">Loading...</h3>
+            <h3 id="serverRam">--</h3>
+            
             <a>Network Speed</a> 
-            <h3 id="monitorNetwork">Loading...</h3>
-            <a> Disk Usage</a>
-            <h3 id="monitorDisk">Loading...</h3>
-            <a> Temperature</a>
-            <h3>coming soon N/A</h3>
+            <h3 id="networkSpeed">--</h3>
+            
+            <a>Network Status</a>
+            <h3 id="serverNetwork">--</h3>
+
+             <a>Disk Usage</a>
+            <h3 id="monitorDisk">--</h3>
+           
             <button>Open Grafana</button>
+        
         </section>
 
         <section class="quick-tools dashboard-section">
@@ -183,10 +190,8 @@
 
             <input class="task-Input dashboard-section" type="text" placeholder="Add a new task">
             <button onclick="addTask()">Add Task</button>
+            <button onclick="removeTask(this)">Remove</button>
             
-            <li>update jellyfin</li>
-            <li>update immich</li>
-            <li>backup Ps3</li>
         </section>
 
     <footer>
