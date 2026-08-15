@@ -36,16 +36,28 @@
             
             <h1 id="textOpening"> </h1>
             <h2 id="secondaryText"> </h2>
-      
-
         
-            <ul class="status-list">
-                <li>Server Status</li>
-                <li>CPU Usage</li>
-                <li>Ram Usage</li>
-                <li>Storage Usage</li>
-                <li>Network Speed</li>
-            </ul>
+    <ul class="status-list">
+        <li>
+            Server Status:
+            <strong id="serverStatus">Loading...</strong>
+        </li>
+
+        <li>
+            RAM Usage:
+            <strong id="ramUsage">Loading...</strong>
+        </li>
+
+        <li>
+            Storage Usage:
+            <strong id="storageUsage">Loading...</strong>
+        </li>
+
+        <li>
+            Network Speed:
+            <strong id="networkSpeed">Loading...</strong>
+        </li>
+    </ul>
           </section>
         
     </header>
@@ -60,12 +72,18 @@
         <section class="server-overview dashboard-section">
             <h2> Server Overview</h2>
               <ul>
-                <li>CPU</li>
-                <li>RAM</li>
-                <li>Storage</li>
-                <li>Temperature</li>
-                <li>Docker Containers</li>
-                <li>OS</li>
+                <li> Server: <span id="serverName">Loading...</span></li>
+                <li>IP Address: <span id="serverIP">Loading...</span></li>
+                <li>RAM: <span id="serverRam">Loading...</span></li>
+                <li>Storage: <span id="serverStorage">Loading...</span></li>
+                <li>Storage Used: <span id="serverDiskUsed">Loading...</span></li>
+                <li>Storage Free: <span id="serverDiskFree">Loading...</span></li>
+                <li>Network: <span id="serverNetwork">Loading...</span></li>
+                <li>CPU: <span id="serverCPU">N/A</span></li>
+                <li>Temperature: N/A </li>
+                <li>Docker Containers: N/A</li>
+                <li>OS: Ubuntu Server</li>
+                <li>Uptime: <span id="serverUptime">Loading...</span></li>
                 <button>View Details</button>
             </ul>
         </section>
@@ -126,16 +144,16 @@
 
         <section class="monitoring-center dashboard-section">
             <h2> Monitoring Center</h2>
-            <a> CPU Usage</a>
-            <h3> 12%</h3>
+            <a>CPU Usage</a> 
+            <h3>N/A</h3>
             <a> Ram Usage</a>
-            <h3> 25%</h3>
-            <a> Network Speed</a>
-            <h3> 100 Mbps</h3>
+            <h3 id="monitorRam">Loading...</h3>
+            <a>Network Speed</a> 
+            <h3 id="monitorNetwork">Loading...</h3>
             <a> Disk Usage</a>
-            <h3> 50%</h3>
+            <h3 id="monitorDisk">Loading...</h3>
             <a> Temperature</a>
-            <h3> 30°C</h3>
+            <h3>coming soon N/A</h3>
             <button>Open Grafana</button>
         </section>
 

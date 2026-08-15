@@ -48,7 +48,70 @@ function addTask() {
     taskInput.value = ''; // Clear the input field  
 }
 
+async function loadServerStats() {
+    try {
+        const response = await fetch("/api/stats");
 
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
 
+        const data = await response.json();
+
+        console.log("DefLab stats:", data);
+
+        document.getElementById("serverStatus").textContent =
+            data.network_status === "UP" ? "ONLINE" : "OFFLINE";
+
+        document.getElementById("serverName").textContent =
+            data.hostname;
+
+        document.getElementById("serverIP").textContent =
+            data.ip_address || "Unknown";
+
+        document.getElementById("serverUptime").textContent =
+            data.uptime;
+
+        document.getElementById("ramUsage").textContent =
+            data.memory;
+
+        document.getElementById("serverRam").textContent =
+            data.memory;
+
+        document.getElementById("monitorRam").textContent =
+            data.memory;
+
+        document.getElementById("storageUsage").textContent =
+            data.disk;
+
+        document.getElementById("serverStorage").textContent =
+            data.disk_total;
+
+        document.getElementById("serverDiskUsed").textContent =
+            data.disk_used;
+
+        document.getElementById("serverDiskFree").textContent =
+            data.disk_free;
+
+        document.getElementById("monitorDisk").textContent =
+            data.disk;
+
+        document.getElementById("networkSpeed").textContent =
+            `${data.network_speed_mbps} Mbps`;
+
+        document.getElementById("monitorNetwork").textContent =
+            `${data.network_speed_mbps} Mbps`;
+
+        document.getElementById("serverNetwork").textContent =
+            `${data.network_interface} — ${data.network_status}`;
+
+    } catch (error) {
+        console.error("Failed to load DefLab stats:", error);
+    }
+}
+
+loadServerStats();
+
+setInterval(loadServerStats, 5000);
 
   
