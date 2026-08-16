@@ -1,89 +1,468 @@
-My personal Home Lab Dashboard & Learning Playground
+# PJORDAN OS
 
-PJordan OS is my personal dashboard for managing, monitoring, and eventually controlling my home lab from one central location.
+### My Personal Home Lab Command Center & Open-Source Learning Playground
 
-This project is more than just a dashboard—it's my long-term learning playground. I built it to strengthen my skills in front-end development while creating something I'll use every day. As my home lab grows, this project will grow with it.
+PJORDAN OS is a personal home lab command center designed to bring monitoring, management, and eventually full control of my home lab into one central platform.
 
-🚀 Project Goals
-Monitor my home lab from one dashboard
-Learn modern web development through a real project
-Practice writing clean, reusable HTML, CSS, and JavaScript
-Connect self-hosted services through APIs
-Build a polished portfolio project that evolves over time
-🛠️ Current Progress
+But PJORDAN OS is more than a dashboard. It's a long-term learning playground and a growing foundation for connecting the different services, applications, devices, and infrastructure that make up a home lab.
 
-The project is currently focused on building a strong foundation.
+The goal is to build the core systems, APIs, integrations, and tools that make it easy to connect and manage different technologies from one place — whether that's through an IP address, URL, API key, Docker container, network service, hardware device, or future community-built integration.
 
-✅ Semantic HTML structure
-✅ Reusable page sections
-✅ CSS variables (:root)
-🚧 Responsive styling
-⏳ JavaScript functionality✅
-⏳ Live server monitoring✅
-⏳ API integrations✅
-📋 Planned Features✅
-🖥️ Server Overview✅
-CPU Usage
-RAM Usage✅
-Storage✅
-Temperature
-Docker Containers
-Operating System✅
-🌐 Network✅
-Network Speed✅
-Network Usage✅
-Connected Devices
-Internet Status
-📦 Services
-Jellyfin
-Immich
-Pi-hole
-Grafana
-Portainer
-🎬 Media Center
-Movies
-TV Shows
-Music
-Photos
-🎮 Gaming Hub
-PlayStation 3
-PS Vita
-Emulators
-Game Library
-📈 Monitoring
-Live system statistics
-Resource graphs
-Performance metrics
-🧰 Quick Tools
-VS Code
-SSH Terminal
-File Manager
-Future Home Lab Utilities
-🖨️ 3D Printing
-Printer Status
-Print Queue
-Printer Management
-💡 Long-Term Vision
+The interface is only the beginning. The vision is to create a flexible foundation where users can customize the experience however they want: build their own dashboards, add their own integrations, change the design, create new tools, or even build completely different interfaces on top of the same core.
 
-Eventually, PJordan OS will become the command center for my entire home lab.
+Think of PJORDAN OS as the engine. I'll build the foundation and the pathways for everything to connect — then developers and homelab enthusiasts can build whatever they want around it.
 
-The dashboard will connect to my self-hosted services and devices to display live information through APIs and backend services. Instead of using placeholder data, it will show real-time system statistics, media information, networking details, Docker containers, and much more.
+As my home lab grows, PJORDAN OS grows with it.
 
-This project will continue to evolve as I learn:
+And eventually, the goal is to open it up so it can grow with other people's home labs too.
 
-HTML
-CSS
-JavaScript
-Node.js
-Docker
-Linux
-Networking
-APIs
-Databases
-📚 Why I Built This
+Built with curiosity, lots of coffee, and a passion for learning, experimenting, and building things that I actually use.
 
-Rather than creating small tutorial projects that I finish and never touch again, I wanted one project that could grow alongside my skills.
 
-Every new technology I learn can be added to this dashboard, making it both a learning experience and a practical tool for managing my home lab.
 
-Built with curiosity, lots of coffee, and a passion for learning.
+
+
+
+
+                 🔐 Authentication
+                        │
+                        ▼
+                 PJORDAN OS CORE
+                        │
+              ┌─────────┴─────────┐
+              │                   │
+        Authorization        Integrations
+              │                   │
+        ┌─────┴─────┐       ┌─────┴────────────┐
+        │           │       │                  │
+      Admin       User    DefLab            Docker
+                            │                  │
+                         Jellyfin           Immich
+                            │                  │
+                         Printer             LLM
+
+---
+
+## Application Architecture
+
+Pjordan OS uses two separate applications:
+
+```text
+Mac
+│
+├── Pjordan OS Backend
+│   └── Flask :5000
+│
+└─────────────── API Request ────────────────┐
+                                             │
+                                             ▼
+                                      Home Lab Server
+                                      ┌────────────────┐
+                                      │ DefLab Monitor │
+                                      │ Python :8080   │
+                                      └───────┬────────┘
+                                              │
+                                              ▼
+                                         metrics.sh
+                                              │
+                                              ▼
+                                      Server Statistics
+```
+
+### Ports
+
+| Application    | Machine  |   Port |
+| -------------- | -------- | -----: |
+| Pjordan OS     | Mac      | `5000` |
+| DefLab Monitor | Home Lab | `8080` |
+
+Both applications must be running for Pjordan OS to display live server statistics.
+
+---
+
+# Starting DefLab Monitor
+
+## 1. SSH Into DefLab
+
+From your Mac:
+
+```bash
+ssh defadmin@YOUR-DEFLAB-IP
+```
+
+Navigate to the DefLab API:
+
+```bash
+cd ~/deflab-monitor/api
+```
+
+---
+
+## 2. Configure the DefLab API Key
+
+The API key must be available **before starting `server.py`**.
+
+Set the key:
+
+```bash
+export DEFLAB_API_KEY="YOUR_DEFLAB_API_KEY"
+```
+
+Verify that the key is loaded without displaying the actual key:
+
+```bash
+echo "Key length: ${#DEFLAB_API_KEY}"
+```
+
+You should see something similar to:
+
+```text
+Key length: 43
+```
+
+Do **not** put the actual API key in this README or commit it to GitHub.
+
+---
+
+## 3. Start DefLab
+
+From:
+
+```text
+~/deflab-monitor/api
+```
+
+run:
+
+```bash
+python3 server.py
+```
+
+You should see:
+
+```text
+DefLab API listening on port 8080
+```
+
+**Leave this terminal running.**
+
+---
+
+# Starting Pjordan OS
+
+## 4. Open a Second Mac Terminal
+
+Open another terminal on your Mac.
+
+Navigate to the Pjordan OS backend:
+
+```bash
+cd /path/to/Homelab/backend
+```
+
+Make sure the API key is available in this terminal too:
+
+```bash
+echo "Key length: ${#DEFLAB_API_KEY}"
+```
+
+You should see:
+
+```text
+Key length: 43
+```
+
+If the key is not loaded:
+
+```bash
+export DEFLAB_API_KEY="YOUR_DEFLAB_API_KEY"
+```
+
+---
+
+## 5. Start the Pjordan OS Backend
+
+Run:
+
+```bash
+python3 server.py
+```
+
+The backend should be available at:
+
+```text
+http://127.0.0.1:5000
+```
+
+Leave this terminal running.
+
+---
+
+# Testing DefLab
+
+Before troubleshooting Pjordan OS, test the DefLab API directly.
+
+From your Mac:
+
+```bash
+curl -i \
+-H "Authorization: Bearer $DEFLAB_API_KEY" \
+http://YOUR-DEFLAB-IP:8080/api/stats
+```
+
+A successful response should contain:
+
+```text
+HTTP/1.0 200 OK
+```
+
+followed by JSON containing the DefLab server statistics.
+
+---
+
+# Testing Pjordan OS
+
+Once DefLab is working, test the Pjordan OS backend:
+
+```bash
+curl -i http://127.0.0.1:5000/api/stats
+```
+
+A successful response should contain:
+
+```text
+HTTP/1.1 200 OK
+```
+
+followed by the server statistics JSON.
+
+---
+
+# Open the Dashboard
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+The dashboard should load and populate:
+
+* Server status
+* Hostname
+* IP address
+* CPU usage
+* RAM usage
+* Storage usage
+* Network information
+* Uptime
+* Task data
+
+---
+
+# Troubleshooting
+
+## `500 API key not configured`
+
+Example:
+
+```json
+{
+  "error": "API key not configured"
+}
+```
+
+The Pjordan OS backend cannot see `DEFLAB_API_KEY`.
+
+Run:
+
+```bash
+echo "Key length: ${#DEFLAB_API_KEY}"
+```
+
+If it returns:
+
+```text
+Key length: 0
+```
+
+set the key:
+
+```bash
+export DEFLAB_API_KEY="YOUR_DEFLAB_API_KEY"
+```
+
+Then restart:
+
+```bash
+python3 server.py
+```
+
+---
+
+## `502 Bad Gateway`
+
+Example:
+
+```json
+{
+  "error": "Could not connect to DefLab"
+}
+```
+
+This usually means Pjordan OS cannot reach DefLab.
+
+SSH into DefLab and check:
+
+```bash
+sudo ss -tlnp | grep 8080
+```
+
+You should see Python listening on:
+
+```text
+0.0.0.0:8080
+```
+
+Then make sure DefLab is running:
+
+```bash
+cd ~/deflab-monitor/api
+python3 server.py
+```
+
+---
+
+## `401 Unauthorized`
+
+A `401` means the DefLab API received the request but rejected the API key.
+
+Make sure the key is loaded **before starting DefLab**:
+
+```bash
+echo "Key length: ${#DEFLAB_API_KEY}"
+```
+
+Then restart DefLab:
+
+```text
+Ctrl + C
+```
+
+and:
+
+```bash
+python3 server.py
+```
+
+Remember that environment variables are specific to the terminal session.
+
+Setting the key in one SSH session does **not** automatically make it available in another session.
+
+---
+
+# Important Environment Variable Rule
+
+The API key needs to exist in the environment of the process that starts the API.
+
+For DefLab:
+
+```text
+SSH → export key → python3 server.py
+```
+
+For Pjordan OS:
+
+```text
+Mac terminal → export key → python3 server.py
+```
+
+If the key is added **after** the Python process starts, restart the application.
+
+---
+
+# Useful Commands
+
+### Check DefLab port
+
+```bash
+sudo ss -tlnp | grep 8080
+```
+
+### Check the DefLab process
+
+```bash
+ps -fp $(pgrep -f "python3 server.py")
+```
+
+### Check API key without revealing it
+
+```bash
+echo "Key length: ${#DEFLAB_API_KEY}"
+```
+
+### Test DefLab
+
+```bash
+curl -i \
+-H "Authorization: Bearer $DEFLAB_API_KEY" \
+http://YOUR-DEFLAB-IP:8080/api/stats
+```
+
+### Test Pjordan OS
+
+```bash
+curl -i http://127.0.0.1:5000/api/stats
+```
+
+---
+
+# Security
+
+Never commit API keys to GitHub.
+
+Use:
+
+```text
+YOUR_DEFLAB_API_KEY
+```
+
+in documentation instead of the real key.
+
+For a future production setup, move the secret into a proper environment configuration or secret-management system rather than manually exporting it every time.
+
+---
+
+## Quick Start
+
+### Terminal 1 — DefLab
+
+```bash
+ssh defadmin@YOUR-DEFLAB-IP
+cd ~/deflab-monitor/api
+export DEFLAB_API_KEY="YOUR_DEFLAB_API_KEY"
+python3 server.py
+```
+
+Leave it running.
+
+### Terminal 2 — Mac / Pjordan OS
+
+```bash
+cd /path/to/Homelab/backend
+export DEFLAB_API_KEY="YOUR_DEFLAB_API_KEY"
+python3 server.py
+```
+
+### Browser
+
+Open:
+
+```text
+http://127.0.0.1:5000
+```
+
+That's it.
+
+**DefLab :8080 → Pjordan OS :5000 → Dashboard**
+
