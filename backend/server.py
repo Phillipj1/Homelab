@@ -6,7 +6,7 @@ import urllib.error
 
 app = Flask(__name__)
 
-DEFLAB_URL = "http://192.168.1.153:8080/api/stats"
+DEFLAB_URL = "http://xxxxxxxxxxxxx:8080/api/stats"
 API_KEY = os.getenv("DEFLAB_API_KEY")
 
 DATABASE = os.path.join(
