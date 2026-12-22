@@ -1,4 +1,5 @@
 # PJORDAN OS
+<img width="673" height="746" alt="Screenshot 2026-12-21 at 9 52 59 PM" src="https://github.com/user-attachments/assets/bb9256a0-4162-4bec-9aa8-edd33e0b9434" />
 
 ### My Personal Home Lab Command Center & Open-Source Learning Playground
 
